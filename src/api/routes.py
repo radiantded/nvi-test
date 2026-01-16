@@ -31,11 +31,11 @@ async def create_video(
 )
 async def list_videos(
     manager: Annotated[VideoCRUDManager, Depends(get_crud_manager)],
-    status: list[str] | None = Query(None),
-    camera_number: list[int] | None = Query(None),
-    location: list[str] | None = Query(None),
-    start_time_from: datetime | None = None,
-    start_time_to: datetime | None = None,
+    status: Annotated[list[str] | None, Query()] = None,
+    camera_number: Annotated[list[int] | None, Query()] = None,
+    location: Annotated[list[str] | None, Query()] = None,
+    start_time_from: Annotated[datetime | None, Query()] = None,
+    start_time_to: Annotated[datetime | None, Query()] = None,
 ):
     return await manager.get_list(
         statuses=status,

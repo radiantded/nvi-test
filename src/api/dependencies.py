@@ -12,5 +12,8 @@ async def get_db_session() -> AsyncSession:
         yield session
 
 
-async def get_crud_manager(session: Annotated[AsyncSession, Depends(get_db_session)]):
+async def get_crud_manager(
+    session: Annotated[AsyncSession,
+    Depends(get_db_session)]
+) -> VideoCRUDManager:
     return VideoCRUDManager(session)

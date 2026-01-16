@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import select, update
+from sqlalchemy import select, update, Sequence
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.db.enums import VideoStatus
@@ -28,7 +28,7 @@ class VideoCRUDManager:
         locations: list[str] | None = None,
         start_time_from: datetime | None = None,
         start_time_to: datetime | None = None,
-    ):
+    ) -> Sequence[Video]:
         filters = []
 
         if statuses:
@@ -45,12 +45,15 @@ class VideoCRUDManager:
         stmt = select(Video).where(*filters)
         return (await self.session.scalars(stmt)).all()
 
-    async def update_status(self, video_id: int, status: VideoStatus):
-        stmt = update(
-            Video
-        ).where(
+    async def update_status(
+        self,
+        video_id:
+        int,
+        status: VideoStatus
+    ) -> Video | None:
+        stmt = update(Video).where(
             Video.id == video_id
-        ).values(
-            status=status
-        ).returning(Video)
-        return (await self.session.scalars(stmt)).one()
+        ).values(status=status).returning(Video)
+        result = await self.session.scalars(stmt)
+        await self.session.commit()
+        return result.one()

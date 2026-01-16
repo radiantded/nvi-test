@@ -1,0 +1,30 @@
+[project]
+name = "nvi-test"
+version = "0.1.0"
+description = "nvi-test"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.18.1",
+    "asyncpg>=0.31.0",
+    "fastapi>=0.128.0",
+    "psycopg>=3.3.2",
+    "psycopg-binary>=3.3.2",
+    "psycopg2>=2.9.11",
+    "psycopg2-binary>=2.9.11",
+    "pydantic>=2.12.5",
+    "python-dotenv>=1.2.1",
+    "sqlalchemy>=2.0.45",
+    "uvicorn>=0.40.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.13",
+]
+
+[tool.ruff.lint]
+select = [
+    "I",
+    "E",
+    "F"
+]

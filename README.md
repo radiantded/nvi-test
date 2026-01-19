@@ -8,7 +8,7 @@
 
 ## Примеры запросов
 
-# Создать видео
+### Создать видео
 
 ```
 curl -X POST "http://localhost:8000/videos" \
@@ -22,25 +22,25 @@ curl -X POST "http://localhost:8000/videos" \
 }'
 ```
 
-# Получить все видео
+### Получить все видео
 
 ```
 curl "http://localhost:8000/videos"
 ```
 
-# Получить видео с фильтрацией
+### Получить видео с фильтрацией
 
 ```
 curl "http://localhost:8000/videos?camera_number=1&camera_number=2&status=new&status=transcoded&location=Entrance&location=Exit"
 ```
 
-# Получить видео по ID
+### Получить видео по ID
 
 ```
 curl "http://localhost:8000/videos/1"
 ```
 
-# Обновить статус
+### Обновить статус
 
 ```
 curl -X PATCH "http://localhost:8000/videos/1/status" \

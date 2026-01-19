@@ -10,15 +10,19 @@ from src.api.crud import VideoCRUDManager
 from src.api.dependencies import get_crud_manager
 from src.db import models
 
-crud_router = APIRouter()
+
+crud_router = APIRouter(
+    tags=["Videos"]
+)
 
 
 @crud_router.post(
     path="/videos",
+    summary="Загрузить видео",
     response_model=schemas.VideoGet
 )
 async def create_video(
-    payload: schemas.VideoCreate,
+    payload: schemas.VideoBase,
     manager: Annotated[VideoCRUDManager, Depends(get_crud_manager)]
 ):
     video = models.Video(**payload.model_dump())
@@ -27,15 +31,24 @@ async def create_video(
 
 @crud_router.get(
     path="/videos",
-    response_model=list[schemas.VideoGet]
+    summary="Получить список видео",
+    response_model=list[schemas.VideoGet],
+    description=(
+        "Возвращает список видео с возможностью фильтрации.\n\n"
+        "Фильтры можно комбинировать."
+    ),
 )
 async def list_videos(
     manager: Annotated[VideoCRUDManager, Depends(get_crud_manager)],
-    status: Annotated[list[str] | None, Query()] = None,
-    camera_number: Annotated[list[int] | None, Query()] = None,
-    location: Annotated[list[str] | None, Query()] = None,
-    start_time_from: Annotated[datetime | None, Query()] = None,
-    start_time_to: Annotated[datetime | None, Query()] = None,
+    status: Annotated[list[str] | None, Query(description="Статус")] = None,
+    camera_number: Annotated[list[int] | None, Query(description="Номер камеры")] = None,
+    location: Annotated[list[str] | None, Query(description="Локация")] = None,
+    start_time_from: Annotated[datetime | None, Query(
+        description="Начальное время записи (включительно)"
+    )] = None,
+    start_time_to: Annotated[datetime | None, Query(
+        description="Конечное время записи (включительно)"
+    )] = None,
 ):
     return await manager.get_list(
         statuses=status,
@@ -48,6 +61,7 @@ async def list_videos(
 
 @crud_router.get(
     path="/videos/{video_id}",
+    summary="Получить видео по id",
     response_model=schemas.VideoGet
 )
 async def get_video(
@@ -65,6 +79,7 @@ async def get_video(
 
 @crud_router.patch(
     path="/videos/{video_id}/status",
+    summary="Обновить статус видео",
     response_model=schemas.VideoGet
 )
 async def update_status(
